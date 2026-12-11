@@ -45,6 +45,26 @@ and caps your requested node count at that number.
 10. Asks for your operator ETH address once and registers every node
 11. Installs `session-node-status` - a single table for all nodes
 
+## RPC providers
+
+Every node uses `https://arbitrum.drpc.org` as the primary Arbitrum One RPC,
+with `https://public.1rpc.io/arb` and
+`https://arb-mainnet.g.alchemy.com/public` as backups. The installer probes
+each endpoint and warns if one cannot serve log queries.
+
+Public endpoints often rate-limit Arbitrum `eth_getLogs` requests (used by
+`oxend` to track staking events). If you see recurring `L2` or `eth_getLogs`
+warnings, add a provider you trust per node:
+
+```bash
+nano /etc/oxen/node-01.conf      # one l2-provider=https://... line per provider
+systemctl restart oxen-nodes.target
+```
+
+A tested public backup is `https://arb1.arbitrum.io/rpc`. For more than two
+nodes, the Session docs recommend a paid RPC account or one node acting as an
+L2 proxy for the others.
+
 ## Ports (per node number NN)
 
 | Port | Protocol | Purpose |
